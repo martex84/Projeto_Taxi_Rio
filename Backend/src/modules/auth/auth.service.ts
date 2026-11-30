@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
+import extracaoToken from './domain/extracaoToken.js';
 
 export interface JwtPayload {
   email: string;
@@ -26,6 +27,21 @@ export class AuthService {
       return await this.jwtService.verifyAsync<JwtPayload>(token);
     } catch (error) {
       console.error('VALIDACAO_TOKEN', error);
+      throw new Error('Token inválido ou expirado!');
+    }
+  }
+
+  captarDadosToken(authorization: string): JwtPayload {
+    try {
+      const token = extracaoToken(authorization);
+
+      const decode = this.jwtService.decode<JwtPayload>(token);
+
+      return {
+        email: decode.email,
+      };
+    } catch (error) {
+      console.error('CAPTACAO_DADOS_TOKEN', error);
       throw new Error('Token inválido ou expirado!');
     }
   }

@@ -22,6 +22,7 @@
     "paths": {
       "@usuario/*": ["./src/modules/usuario/*"],
       "@corridas/*": ["./src/modules/corridas/*"],
+      "@auth/*": ["./src/modules/auth/*"],
       "@modules/*": ["./src/modules/*"]
     }
   }

@@ -9,6 +9,7 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { CadastroUsuario } from '@usuario/dto/cadastro-usuario.dto.js';
+import extracaoToken from './domain/extracaoToken.js';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -25,8 +26,14 @@ export class AuthGuard implements CanActivate {
 
     if (isPublic) return true;
 
-    const request = context.switchToHttp().getRequest();
-    const token = this.extracaoToken(request);
+    const authorization = context.switchToHttp().getRequest()
+      ?.headers?.authorization;
+
+    if (!authorization) throw new Error('Falha na captura do authorization!');
+
+    const token = extracaoToken(authorization);
+
+    //return (request.headers.authorization || '').replaceAll('Bearer ', '');
 
     if (!token)
       throw new UnauthorizedException('Token de autenticação ausente!');
@@ -44,9 +51,5 @@ export class AuthGuard implements CanActivate {
     }
 
     return false;
-  }
-
-  private extracaoToken(request: Request): string {
-    return (request.headers.authorization || '').replaceAll('Bearer ', '');
   }
 }
