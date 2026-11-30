@@ -16,5 +16,6 @@ import { UsuarioModel } from '@usuario/entities/usuario.model.js';
       useClass: UsuarioMysqlAdapter,
     },
   ],
+  exports: [UsuarioService],
 })
 export class UsuarioModule {}

@@ -1,7 +1,12 @@
 import { LoginUsuario } from '@usuario/dto/login-usuario.dto.js';
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
+import { IsNotEmpty, IsString } from 'class-validator';
 
-export class CadastroUsuario extends LoginUsuario {
+export interface CadastroUsuarioInterface {
+  id: string;
+  tipo: 'USUARIO' | 'MOTORISTA';
+}
+
+export class CadastroUsuario extends LoginUsuario implements CadastroUsuario {
   @IsNotEmpty()
   @IsString()
   nome: string;
