@@ -23,6 +23,7 @@
       "@usuario/*": ["./src/modules/usuario/*"],
       "@corridas/*": ["./src/modules/corridas/*"],
       "@auth/*": ["./src/modules/auth/*"],
+      "@shared/*": ["./src/shared/*"],
       "@modules/*": ["./src/modules/*"]
     }
   }
