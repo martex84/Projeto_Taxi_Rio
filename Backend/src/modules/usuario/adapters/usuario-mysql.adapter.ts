@@ -5,6 +5,8 @@ import { CadastroUsuario } from '../dto/cadastro-usuario.dto.js';
 import { InjectModel } from '@nestjs/sequelize';
 import { UsuarioModel } from '@usuario/entities/usuario.model.js';
 import { AuthService } from '@modules/auth/auth.service.js';
+import { DadosUsuario } from '@usuario/dto/dados-usuario.dto.js';
+import { tratamentoDataValue } from '@shared/domains/tratamentoDataValue.js';
 
 @Injectable()
 export class UsuarioMysqlAdapter implements UsuarioPort {
@@ -26,7 +28,7 @@ export class UsuarioMysqlAdapter implements UsuarioPort {
         tipo,
       })
       .then(async (retorno) => {
-        const dadosUsuario = this.tratamentoDataValue(
+        const dadosUsuario = tratamentoDataValue(
           retorno,
           'Falha ao cadastrar o usuário!',
         ) as CadastroUsuario;
@@ -39,6 +41,7 @@ export class UsuarioMysqlAdapter implements UsuarioPort {
         throw new Error(error_);
       });
   }
+
   async login(loginUsuario: LoginUsuario): Promise<string> {
     console.log('Realizando Login');
 
@@ -47,7 +50,7 @@ export class UsuarioMysqlAdapter implements UsuarioPort {
         where: { email: loginUsuario.email },
       })
       .then(async (retorno) => {
-        const usuario = this.tratamentoDataValue(
+        const usuario = tratamentoDataValue(
           retorno,
           'Usuário não encontrado!',
         ) as CadastroUsuario;
@@ -61,11 +64,33 @@ export class UsuarioMysqlAdapter implements UsuarioPort {
       });
   }
 
-  private tratamentoDataValue(dados: any, mensagemErro: string): any {
-    const dadosTratados = dados?.dataValues;
+  async dadosUsuario(email: string): Promise<DadosUsuario> {
+    try {
+      console.log('Buscando dados do usuário!');
 
-    if (!dadosTratados) throw new Error(mensagemErro);
+      return await this.userModel
+        .findAll({ where: { email } })
+        .then((dados) => {
+          if (!dados) throw new Error('Não foi encontrado dados do usuário!');
+          if (dados.length > 1)
+            throw new Error(
+              'Foi encontrado mais de um usuário com o mesmo login',
+            );
 
-    return dadosTratados;
+          const dadosUsuario: DadosUsuario = tratamentoDataValue(
+            dados[0],
+            'Falha ao tratar os dados do usuário captados',
+          );
+
+          return dadosUsuario;
+        })
+        .catch((error) => {
+          throw new Error(error);
+        });
+    } catch (error) {
+      console.error('CAPTURA_DADOS_USUARIO', error);
+
+      throw new Error('Falha na captura dos dados do usuário!');
+    }
   }
 }

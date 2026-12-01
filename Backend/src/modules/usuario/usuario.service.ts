@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { UsuarioPort } from './ports/usuario.port.js';
 import { LoginUsuario } from '@usuario/dto/login-usuario.dto.js';
 import { CadastroUsuario } from '@usuario/dto/cadastro-usuario.dto.js';
+import { DadosUsuario } from '@usuario/dto/dados-usuario.dto.js';
 
 @Injectable()
 export class UsuarioService {
@@ -13,5 +14,9 @@ export class UsuarioService {
 
   async cadastrarUsuario(cadastrarUsuario: CadastroUsuario): Promise<string> {
     return await this.usuarioPort.cadastrarUsuario(cadastrarUsuario);
+  }
+
+  async captarDadosUsuario(email: string): Promise<DadosUsuario> {
+    return await this.usuarioPort.dadosUsuario(email);
   }
 }
