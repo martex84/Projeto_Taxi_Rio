@@ -7,6 +7,7 @@ import { UsuarioModel } from '@usuario/entities/usuario.model.js';
 import { AuthService } from '@modules/auth/auth.service.js';
 import { DadosUsuario } from '@usuario/dto/dados-usuario.dto.js';
 import { tratamentoDataValue } from '@shared/domains/tratamentoDataValue.js';
+import { InferAttributes, Op } from 'sequelize';
 
 @Injectable()
 export class UsuarioMysqlAdapter implements UsuarioPort {
@@ -84,13 +85,34 @@ export class UsuarioMysqlAdapter implements UsuarioPort {
 
           return dadosUsuario;
         })
-        .catch((error) => {
-          throw new Error(error);
+        .catch((error_) => {
+          throw new Error(error_);
         });
     } catch (error) {
       console.error('CAPTURA_DADOS_USUARIO', error);
 
       throw new Error('Falha na captura dos dados do usuário!');
     }
+  }
+
+  //TODO: Terminiar a captura dos dados dos usuários
+  async buscarListaUsuarios(ids: string[]): Promise<DadosUsuario[]> {
+    return await this.userModel
+      .findAll({
+        where: {
+          id: { [Op.in]: ids },
+        },
+      })
+      .then((dados) => {
+        return dados.map((usuario) => {
+          return tratamentoDataValue(
+            usuario,
+            'Falha ao tratar os dados do usuário!',
+          );
+        });
+      })
+      .catch((error_) => {
+        throw new Error(error_);
+      });
   }
 }

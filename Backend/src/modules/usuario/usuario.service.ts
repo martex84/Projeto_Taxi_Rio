@@ -19,4 +19,8 @@ export class UsuarioService {
   async captarDadosUsuario(email: string): Promise<DadosUsuario> {
     return await this.usuarioPort.dadosUsuario(email);
   }
+
+  async buscarListaUsuarios(ids: string[]): Promise<DadosUsuario[]> {
+    return await this.usuarioPort.buscarListaUsuarios(ids);
+  }
 }

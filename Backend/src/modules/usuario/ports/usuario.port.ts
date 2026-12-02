@@ -6,4 +6,5 @@ export abstract class UsuarioPort {
   abstract login(LoginUsuario: LoginUsuario): Promise<string>;
   abstract cadastrarUsuario(cadastroUsuario: CadastroUsuario): Promise<string>;
   abstract dadosUsuario(email: string): Promise<DadosUsuario>;
+  abstract buscarListaUsuarios(ids: string[]): Promise<DadosUsuario[]>;
 }
