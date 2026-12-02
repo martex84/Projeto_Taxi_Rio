@@ -40,5 +40,10 @@ export class CorridasModel extends Model<
   @Column({
     type: DataType.STRING,
   })
+  declare inicio: string;
+
+  @Column({
+    type: DataType.STRING,
+  })
   declare destino: string;
 }

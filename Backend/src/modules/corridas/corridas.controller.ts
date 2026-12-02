@@ -1,5 +1,6 @@
 import { CorridasService } from '@corridas/corridas.service.js';
-import { Controller, Get, Post } from '@nestjs/common';
+import { Corridas } from '@corridas/dto/Corridas.dto.js';
+import { Controller, Get, Headers, Post } from '@nestjs/common';
 
 @Controller('corrida')
 export class CorridasController {
@@ -11,7 +12,9 @@ export class CorridasController {
   }
 
   @Get('consulta')
-  async consultarCorridas() {
-    await this.corridasService.consultarCorridas();
+  async consultarCorridas(
+    @Headers('authorization') authorization: string,
+  ): Promise<Corridas[]> {
+    return await this.corridasService.consultarCorridas(authorization);
   }
 }

@@ -5,9 +5,11 @@ import { CorridasModel } from '@corridas/entities/corridas.model.js';
 import { CorridasPort } from '@corridas/ports/corridas.port.js';
 import { Module } from '@nestjs/common';
 import { SequelizeModule } from '@nestjs/sequelize';
+import { UsuarioModule } from '@usuario/usuario.module.js';
+import { UsuarioService } from '@usuario/usuario.service.js';
 
 @Module({
-  imports: [SequelizeModule.forFeature([CorridasModel])],
+  imports: [SequelizeModule.forFeature([CorridasModel]), UsuarioModule],
   controllers: [CorridasController],
   providers: [
     CorridasService,
