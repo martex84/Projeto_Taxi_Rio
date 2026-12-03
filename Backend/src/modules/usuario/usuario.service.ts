@@ -15,7 +15,9 @@ export class UsuarioService {
     return await this.usuarioPort.login(login);
   }
 
-  async cadastrarUsuario(cadastrarUsuario: CadastroUsuario): Promise<string> {
+  async cadastrarUsuario(
+    cadastrarUsuario: CadastroUsuario,
+  ): Promise<RetornoLoginInterface> {
     return await this.usuarioPort.cadastrarUsuario(cadastrarUsuario);
   }
 

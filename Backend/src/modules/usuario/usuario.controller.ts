@@ -21,9 +21,17 @@ export class UsuarioController {
 
   @Public()
   @Post('cadastro')
-  async cadastroUsuario(@Body() cadastroUsuario: CadastroUsuario) {
-    return {
-      token: await this.usuarioService.cadastrarUsuario(cadastroUsuario),
-    };
+  async cadastroUsuario(
+    @Body() cadastroUsuario: CadastroUsuario,
+  ): Promise<RetornoLoginInterface | string> {
+    try {
+      return await this.usuarioService.cadastrarUsuario(cadastroUsuario);
+    } catch (error) {
+      const erroTratado = error as Error;
+
+      console.error(erroTratado);
+
+      return erroTratado.message;
+    }
   }
 }

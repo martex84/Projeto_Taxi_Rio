@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { UsuarioPort } from '@usuario/ports/usuario.port.js';
 import {
   LoginUsuario,
-  RetornoLoginInterface,
+  type RetornoLoginInterface,
 } from '@usuario/dto/login-usuario.dto.js';
 import { CadastroUsuario } from '@usuario/dto/cadastro-usuario.dto.js';
 import { InjectModel } from '@nestjs/sequelize';
@@ -20,8 +20,17 @@ export class UsuarioMysqlAdapter implements UsuarioPort {
     private readonly authService: AuthService,
   ) {}
 
-  async cadastrarUsuario(cadastroUsuario: CadastroUsuario): Promise<string> {
+  async cadastrarUsuario(
+    cadastroUsuario: CadastroUsuario,
+  ): Promise<RetornoLoginInterface> {
     const { email, nome, senha, tipo } = cadastroUsuario;
+
+    const buscarEmail: boolean = Boolean(
+      await this.userModel.findOne({ where: { email: cadastroUsuario.email } }),
+    );
+
+    if (buscarEmail)
+      throw new Error('O e-mail atual já foi cadastrado no sistema!');
 
     return await this.userModel
       .create({
@@ -31,15 +40,19 @@ export class UsuarioMysqlAdapter implements UsuarioPort {
         senha,
         tipo,
       })
-      .then(async (retorno) => {
+      .then(async (dados) => {
         const dadosUsuario = tratamentoDataValue(
-          retorno,
+          dados,
           'Falha ao cadastrar o usuário!',
         ) as CadastroUsuario;
 
-        const token = await this.authService.gerarToken(dadosUsuario.email);
+        const retorno: RetornoLoginInterface = {
+          nome: dadosUsuario.nome,
+          tipo: dadosUsuario.tipo,
+          token: await this.authService.gerarToken(dadosUsuario.email),
+        };
 
-        return token;
+        return retorno;
       })
       .catch((error_) => {
         throw new Error(error_);
@@ -102,7 +115,6 @@ export class UsuarioMysqlAdapter implements UsuarioPort {
     }
   }
 
-  //TODO: Terminiar a captura dos dados dos usuários
   async buscarListaUsuarios(ids: string[]): Promise<DadosUsuario[]> {
     return await this.userModel
       .findAll({
