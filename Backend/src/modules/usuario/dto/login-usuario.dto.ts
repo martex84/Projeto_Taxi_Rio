@@ -1,4 +1,11 @@
+import { TipoUsuarioType } from '@usuario/entities/tipoUsuario.js';
 import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
+
+export interface RetornoLoginInterface {
+  token: string;
+  nome: string;
+  tipo: TipoUsuarioType;
+}
 
 export class LoginUsuario {
   @IsNotEmpty()

@@ -1,13 +1,16 @@
 import { Injectable } from '@nestjs/common';
-import { UsuarioPort } from '../ports/usuario.port.js';
-import { LoginUsuario } from '../dto/login-usuario.dto.js';
-import { CadastroUsuario } from '../dto/cadastro-usuario.dto.js';
+import { UsuarioPort } from '@usuario/ports/usuario.port.js';
+import {
+  LoginUsuario,
+  RetornoLoginInterface,
+} from '@usuario/dto/login-usuario.dto.js';
+import { CadastroUsuario } from '@usuario/dto/cadastro-usuario.dto.js';
 import { InjectModel } from '@nestjs/sequelize';
 import { UsuarioModel } from '@usuario/entities/usuario.model.js';
 import { AuthService } from '@modules/auth/auth.service.js';
 import { DadosUsuario } from '@usuario/dto/dados-usuario.dto.js';
 import { tratamentoDataValue } from '@shared/domains/tratamentoDataValue.js';
-import { InferAttributes, Op } from 'sequelize';
+import { Op } from 'sequelize';
 
 @Injectable()
 export class UsuarioMysqlAdapter implements UsuarioPort {
@@ -43,22 +46,26 @@ export class UsuarioMysqlAdapter implements UsuarioPort {
       });
   }
 
-  async login(loginUsuario: LoginUsuario): Promise<string> {
+  async login(loginUsuario: LoginUsuario): Promise<RetornoLoginInterface> {
     console.log('Realizando Login');
 
     return await this.userModel
       .findOne({
         where: { email: loginUsuario.email },
       })
-      .then(async (retorno) => {
+      .then(async (dados) => {
         const usuario = tratamentoDataValue(
-          retorno,
+          dados,
           'Usuário não encontrado!',
         ) as CadastroUsuario;
 
         const token = await this.authService.gerarToken(usuario.email);
 
-        return token;
+        return {
+          token,
+          nome: usuario.nome,
+          tipo: usuario.tipo,
+        };
       })
       .catch((error_) => {
         throw new Error(error_);

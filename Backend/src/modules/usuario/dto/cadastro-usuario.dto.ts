@@ -1,9 +1,9 @@
 import { LoginUsuario } from '@usuario/dto/login-usuario.dto.js';
 import { IsIn, IsNotEmpty, IsString } from 'class-validator';
-
-export const TIPOS_USUARIO = ['PASSAGEIRO', 'MOTORISTA'] as const;
-
-export type TipoUsuarioType = (typeof TIPOS_USUARIO)[number];
+import {
+  TIPOS_USUARIO,
+  type TipoUsuarioType,
+} from '@usuario/entities/tipoUsuario.js';
 
 export interface CadastroUsuarioInterface {
   nome: string;
