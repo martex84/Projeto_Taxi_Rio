@@ -1,5 +1,7 @@
+import type { TipoUsuarioInterface } from "@shared/interfaces/usuarios";
+
 export interface User {
   nome: string;
-  tipo: string;
+  tipo: TipoUsuarioInterface;
   token: string;
 }
