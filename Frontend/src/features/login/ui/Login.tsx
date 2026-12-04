@@ -2,11 +2,11 @@ import loginHook from "@login/hooks/loginHook";
 import "./css/login.css";
 import { requisicao } from "@shared/services/axios-api";
 import { BsCarFront } from "react-icons/bs";
+import { useEffect } from "react";
 
 // TODO: Fazer com que seja validado se o usuário está salvo, se tiver irar seguir para  tela usuário/motorista
 
 export function Login() {
-
   const hook = loginHook();
 
   return (
@@ -29,6 +29,9 @@ export function Login() {
                 className="form-control"
                 id="emailForm"
                 aria-describedby="emailHelp"
+                onChange={(event) =>
+                  hook.dadosLogin.email.gravarEmail(event.target.value)
+                }
               />
             </div>
             <div className="">
@@ -36,10 +39,13 @@ export function Login() {
                 Senha
               </label>
               <input
-                type="email"
+                type="password"
                 className="form-control"
                 id="senhaForm"
-                aria-describedby="emailHelp"
+                aria-describedby="senhaHelp"
+                onChange={(event) =>
+                  hook.dadosLogin.senha.gravarSenha(event.target.value)
+                }
               />
               <div id="emailHelp" className="form-text d-none">
                 E-mail ou senha inválido

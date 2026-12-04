@@ -5,7 +5,9 @@ import { requisicao } from "@shared/services/axios-api";
 export class ConectorAxios implements ConectorLogin {
   async realizarLogin(email: string, senha: string) {
     try {
-      const login = (await requisicao().get("/usuario/login")).data as User;
+      const login = (
+        await requisicao().post("/usuario/login", { email, senha })
+      ).data as User;
 
       return login;
     } catch (error) {
