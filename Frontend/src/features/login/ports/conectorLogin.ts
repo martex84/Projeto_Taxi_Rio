@@ -1,5 +1,9 @@
-import type { User } from "@main/domain/user";
+import type { CadastroUsuariosInterface } from "@login/interfaces/cadastroUsuario";
+import type { UsuarioInterface } from "@main/domain/Usuario";
 
 export interface ConectorLogin {
-  realizarLogin: (email: string, senha: string) => Promise<User>;
+  realizarLogin: (email: string, senha: string) => Promise<UsuarioInterface>;
+  cadastrarUsuario: (
+    usuario: CadastroUsuariosInterface,
+  ) => Promise<UsuarioInterface>;
 }

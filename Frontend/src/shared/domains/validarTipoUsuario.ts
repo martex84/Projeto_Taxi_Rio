@@ -1,7 +1,7 @@
 import {
   TIPOS_USUARIOS,
   type TipoUsuarioInterface,
-} from "@shared/interfaces/usuarios";
+} from "@shared/domains/TipoUsuario.interface";
 
 export function ValidarTipoUsuario(tipo: string): TipoUsuarioInterface {
   const tratamentoTipos = [...TIPOS_USUARIOS] as string[];
