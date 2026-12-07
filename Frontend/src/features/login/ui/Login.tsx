@@ -1,6 +1,6 @@
 import loginHook from "@login/hooks/loginHook";
 import "./css/login.css";
-import { ContainerPrincipal } from "@login/ui/components/ContainerPrincipal";
+import { ContainerPrincipal } from "@shared/ui/components/ContainerPrincipal";
 
 export function Login() {
   const hook = loginHook();
