@@ -10,15 +10,15 @@ import { MainProvider } from "@main/contexts/MainProvider";
 function App() {
   return (
     <div className="w-100 h-100 d-flex flex-column justify-content-between">
-      <Header />
-      <div className="p-3">
-        <MainProvider>
+      <MainProvider>
+        <Header />
+        <div className="p-3">
           <BrowserRouter>
             <AppRoutes />
           </BrowserRouter>
-        </MainProvider>
-      </div>
-      <Footer />
+        </div>
+        <Footer />
+      </MainProvider>
     </div>
   );
 }
