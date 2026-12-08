@@ -1,5 +1,5 @@
 import loginHook from "@login/hooks/loginHook";
-import { ContainerPrincipal } from "@shared/ui/components/ContainerPrincipal";
+import { ContainerPrincipal } from "@shared/ui/components/containerPrincipal/ContainerPrincipal";
 import { GeradorOpcoesTipoUsuario } from "@login/ui/components/GeradorOpcoesTipoUsuario";
 import type { TipoUsuarioInterface } from "@shared/domains/TipoUsuario.interface";
 
