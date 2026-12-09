@@ -1,4 +1,4 @@
-import { MainContext } from "@main/contexts/MainContext";
+import { MainContext } from "@main/contexts/main/MainContext";
 import { useContext } from "react";
 
 export function mainHook() {
