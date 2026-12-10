@@ -1,11 +1,5 @@
 import type { UsuarioInterface } from "@main/domain/Usuario";
-import {
-  createContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useMemo, useState, type ReactNode } from "react";
 
 interface MainContext {
   user: UsuarioInterface | undefined;
