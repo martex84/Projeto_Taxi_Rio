@@ -1,13 +1,15 @@
 import type { UsuarioInterface } from "@main/domain/Usuario";
 import { createContext, useMemo, useState, type ReactNode } from "react";
 
-interface MainContext {
+export interface MainContextInterface {
   user: UsuarioInterface | undefined;
   captarUsuario: () => UsuarioInterface | undefined;
   salvarUsuario: (user: UsuarioInterface) => void;
 }
 
-export const MainContext = createContext<MainContext>({} as MainContext);
+export const MainContext = createContext<MainContextInterface>(
+  {} as MainContextInterface,
+);
 
 export function MainContextProvider({
   children,
