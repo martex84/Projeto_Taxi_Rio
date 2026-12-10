@@ -1,0 +1,32 @@
+.iconInclude {
+  width: 60px;
+}
+
+.container-button-cadastro {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  .button-cadastro {
+    margin: 10px;
+    padding: 15px;
+    min-width: 100px;
+    border: 0;
+    cursor: pointer;
+    border-radius: 20px;
+    text-align: center;
+
+    &:hover {
+      color: red;
+    }
+  }
+
+  .primary {
+    background-color: #ffc72c;
+  }
+
+  .secundary {
+    background-color: #0f1b33;
+    color: white;
+  }
+}
