@@ -6,8 +6,8 @@ import { DadosUsuario } from '@usuario/dto/dados-usuario.dto.js';
 import { WhereOptions } from 'sequelize';
 import { Corridas } from '@corridas/dto/Corridas.dto.js';
 import { tratamentoDataValue } from '@shared/domains/tratamentoDataValue.js';
-
-//TODO: Fazer com que seja validado o tipo de usuário e com isso mudar o objeto que irá ser utilizado no where
+import { Status } from '@corridas/domain/status.interface.js';
+import { EnderecoInterface } from '@corridas/domain/endereco.interface.js';
 
 @Injectable()
 export class CorridasMysqlAdapter implements CorridasPort {
@@ -16,10 +16,10 @@ export class CorridasMysqlAdapter implements CorridasPort {
     private readonly corridasModel: typeof CorridasModel,
   ) {}
 
-  async consultarCorridas(usuarioPesquisa: DadosUsuario): Promise<Corridas[]> {
+  async consultarCorridas(dadosUsuario: DadosUsuario): Promise<Corridas[]> {
     let objetoPesquisa: WhereOptions<CorridasModel>;
 
-    const { tipo, id } = usuarioPesquisa;
+    const { tipo, id } = dadosUsuario;
 
     if (tipo == 'MOTORISTA') objetoPesquisa = { motorista: id };
     else if (tipo == 'PASSAGEIRO') objetoPesquisa = { usuario: id };
@@ -57,15 +57,21 @@ export class CorridasMysqlAdapter implements CorridasPort {
       });
   }
 
-  async cadastrarCorrida() {
+  async cadastrarCorrida(
+    dadosUsuario: DadosUsuario,
+    endereco: EnderecoInterface,
+  ) {
+    const status: Status = 'EM_ANDAMENTO';
+
     await this.corridasModel.create({
       createdAt: new Date(),
       motorista: '',
-      usuario: '',
-      status: '',
-      inicio: '',
-      destino: '',
+      usuario: dadosUsuario.id,
+      status: status,
+      inicio: endereco.inicio,
+      destino: endereco.destino,
     });
+
     console.log('Cadastrando corridas');
   }
 }
