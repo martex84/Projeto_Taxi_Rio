@@ -29,7 +29,8 @@ export class AuthGuard implements CanActivate {
     const authorization = context.switchToHttp().getRequest()
       ?.headers?.authorization;
 
-    if (!authorization) throw new Error('Falha na captura do authorization!');
+    if (!authorization)
+      throw new UnauthorizedException('Falha na captura do authorization!');
 
     const token = extracaoToken(authorization);
 
