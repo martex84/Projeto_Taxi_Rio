@@ -46,28 +46,35 @@ export class CorridasService {
       if (dadosUsuario.tipo === 'MOTORISTA') id = corrida.usuario;
       else if (dadosUsuario.tipo === 'PASSAGEIRO') id = corrida.motorista;
 
-      idUsuarioMotorista.push(id);
+      if (id) idUsuarioMotorista.push(id);
     });
 
-    const dadosUsuariosCorrida: DadosUsuario[] =
+    let dadosUsuariosCorrida: DadosUsuario[] = [];
+
+    if (idUsuarioMotorista.length)
       await this.usuarioService.buscarListaUsuarios(idUsuarioMotorista);
 
     return dadosCorridas.map((corrida) => {
       if (dadosUsuario.tipo === 'MOTORISTA') {
         corrida.motorista = dadosUsuario.nome;
 
-        corrida.usuario =
-          dadosUsuariosCorrida.find(
-            (usuario) => usuario.id.toString() === corrida.usuario.toString(),
-          )?.nome || '';
+        if (dadosUsuariosCorrida) {
+          corrida.usuario =
+            dadosUsuariosCorrida.find(
+              (usuario) => usuario.id.toString() === corrida.usuario.toString(),
+            )?.nome || '';
+        }
       }
       if (dadosUsuario.tipo === 'PASSAGEIRO') {
         corrida.usuario = dadosUsuario.nome;
 
-        corrida.motorista =
-          dadosUsuariosCorrida.find(
-            (usuario) => usuario.id.toString() === corrida.motorista.toString(),
-          )?.nome || '';
+        if (dadosCorridas) {
+          corrida.motorista =
+            dadosUsuariosCorrida.find(
+              (usuario) =>
+                usuario.id.toString() === corrida.motorista.toString(),
+            )?.nome || '';
+        }
       }
 
       return corrida;
