@@ -1,5 +1,5 @@
 import { MainContext } from "@main/contexts/main/MainContext";
-import { ConectorAxios } from "@passageiro/adapters/ConectorAxios";
+import { ConectorAxios } from "@corridas/adapters/ConectorAxios";
 import { PassageiroUseCase } from "@passageiro/useCases/passageiroUseCase";
 import { useContext, useState } from "react";
 

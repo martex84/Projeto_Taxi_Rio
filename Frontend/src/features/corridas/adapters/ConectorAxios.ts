@@ -1,5 +1,5 @@
 import type { CadastroCorridaInterface } from "@passageiro/domain/cadastroCorrida.interface";
-import type { ConectorPassageiro } from "@passageiro/ports/conectorPassageiro";
+import type { ConectorPassageiro } from "@corridas/ports/conectorPassageiro";
 import { AxiosApi } from "@shared/services/axios-api";
 import { type MainContextInterface } from "@main/contexts/main/MainContext";
 import { Erros } from "@shared/domains/Erros.interface";

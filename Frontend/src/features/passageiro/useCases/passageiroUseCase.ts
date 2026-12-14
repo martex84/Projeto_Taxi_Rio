@@ -1,5 +1,5 @@
 import type { CadastroCorridaInterface } from "@passageiro/domain/cadastroCorrida.interface";
-import type { ConectorPassageiro } from "@passageiro/ports/conectorPassageiro";
+import type { ConectorPassageiro } from "@corridas/ports/conectorPassageiro";
 
 export class PassageiroUseCase {
   constructor(conectorPassageiro: ConectorPassageiro) {
