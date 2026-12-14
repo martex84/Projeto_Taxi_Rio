@@ -24,14 +24,6 @@ export class ConectorAxios implements ConectorPassageiro {
 
       const { destino, inicio } = dadosCorrida;
 
-      //       {
-      //     "motorista": "",
-      //     "usuario": "2",
-      //     "status": "EM_ABERTO",
-      //     "inicio": "XXX",
-      //     "destino": "YYY"
-      // }
-
       await this.axioApi.requisicao().post(
         "/corrida/cadastro",
         { inicio, destino },
