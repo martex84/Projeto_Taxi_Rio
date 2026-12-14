@@ -9,6 +9,7 @@ export default defineConfig({
     alias: {
       "@main": path.resolve(__dirname, "./src/main"),
       "@login": path.resolve(__dirname, "./src/features/login"),
+      "@corridas": path.resolve(__dirname, "./src/features/corridas"),
       "@passageiro": path.resolve(__dirname, "./src/features/passageiro"),
       "@motorista": path.resolve(__dirname, "./src/features/motorista"),
       "@shared": path.resolve(__dirname, "./src/shared"),

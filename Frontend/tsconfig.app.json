@@ -26,6 +26,7 @@
     "paths": {
       "@main/*": ["./src/main/*"],
       "@login/*": ["./src/features/login/*"],
+      "@corridas/*": ["./src/features/corridas/*"],
       "@passageiro/*": ["./src/features/passageiro/*"],
       "@motorista/*": ["./src/features/motorista/*"],
       "@shared/*": ["./src/shared/*"]
