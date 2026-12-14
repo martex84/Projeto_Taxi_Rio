@@ -1,4 +1,4 @@
-import type { CadastroCorridaInterface } from "@passageiro/domain/cadastroCorrida.interface";
+import type { CadastroCorridaInterface } from "@corridas/domain/cadastroCorrida.interface";
 import type { ConectorPassageiro } from "@corridas/ports/conectorPassageiro";
 
 export class PassageiroUseCase {
