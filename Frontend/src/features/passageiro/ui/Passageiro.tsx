@@ -4,34 +4,37 @@ import { Modal } from "@shared/ui/components/modal/Modal";
 import { useModalHook } from "@shared/ui/components/modal/useModalHook";
 import { usePassageiroHook } from "@passageiro/hooks/usePassageiroHook";
 import "./css/passageiro.css";
+import { PassageiroProvide } from "@passageiro/context/passageiroProvide";
 
 export function Passageiro() {
   const hookModal = useModalHook();
-  const hookPassageiro = usePassageiroHook();
+  const hookPassageiro = usePassageiroHook().context;
 
   const buttonsCadastro = () => {
     return (
-      <div className="container-button-cadastro">
-        <button
-          className="button-cadastro primary"
-          onClick={async () => {
-            await hookPassageiro.cadastrarCorrida(() =>
-              hookModal.context?.modal.salvarVisualizacao("ESCONDER"),
-            );
-          }}
-        >
-          Criar
-        </button>
-        <button
-          className="button-cadastro secundary"
-          onClick={() => {
-            hookModal.context?.modal.salvarVisualizacao("ESCONDER");
-          }}
-        >
-          Cancelar
-        </button>
-        <div></div>
-      </div>
+      <PassageiroProvide>
+        <div className="container-button-cadastro">
+          <button
+            className="button-cadastro primary"
+            onClick={async () => {
+              await hookPassageiro.corridas.cadastrarCorrida(() =>
+                hookModal.context?.modal.salvarVisualizacao("ESCONDER"),
+              );
+            }}
+          >
+            Criar
+          </button>
+          <button
+            className="button-cadastro secundary"
+            onClick={() => {
+              hookModal.context?.modal.salvarVisualizacao("ESCONDER");
+            }}
+          >
+            Cancelar
+          </button>
+          <div></div>
+        </div>
+      </PassageiroProvide>
     );
   };
 
