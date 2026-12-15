@@ -25,7 +25,7 @@ export class ManipularLocalStorage {
     try {
       if (!usuario) throw new Error("Não foi passado os dados do usuário!");
 
-      window.localStorage.clear();
+      window.localStorage.removeItem(this.nomeLocais.dadosUsuario);
 
       window.localStorage.setItem(
         this.nomeLocais.dadosUsuario,
@@ -36,5 +36,9 @@ export class ManipularLocalStorage {
 
       throw new Error((error as Error).message);
     }
+  }
+
+  apagarDadosUsuario(): void {
+    window.localStorage.removeItem(this.nomeLocais.dadosUsuario);
   }
 }
