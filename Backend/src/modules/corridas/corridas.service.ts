@@ -4,7 +4,6 @@ import { AuthService } from '@modules/auth/auth.service.js';
 import { Injectable } from '@nestjs/common';
 import { DadosUsuario } from '@usuario/dto/dados-usuario.dto.js';
 import { UsuarioService } from '@usuario/usuario.service.js';
-import { validarTipoUsuario } from '@usuario/domain/validarTipoUsuario.js';
 import { EnderecoInterface } from '@corridas/domain/endereco.interface.js';
 
 @Injectable()
@@ -15,26 +14,9 @@ export class CorridasService {
     private readonly authService: AuthService,
   ) {}
 
-  private async buscarDadosUsuario(token: string): Promise<DadosUsuario> {
-    try {
-      const dadosToken = this.authService.captarDadosToken(token);
-
-      const dadosUsuario = await this.usuarioService.captarDadosUsuario(
-        dadosToken.email,
-      );
-
-      validarTipoUsuario(dadosUsuario);
-
-      return dadosUsuario;
-    } catch (_erro) {
-      console.error(_erro);
-
-      throw new Error('Falha ao tentar captar os dados do usuário');
-    }
-  }
-
   async consultarCorridas(token: string): Promise<Corridas[]> {
-    let dadosUsuario = await this.buscarDadosUsuario(token);
+    let dadosUsuario =
+      await this.usuarioService.buscarDadosUsuarioByToken(token);
 
     let dadosCorridas = await this.corridasPort.consultarCorridas(dadosUsuario);
 
@@ -82,7 +64,8 @@ export class CorridasService {
   }
 
   async cadastrarCorrida(token: string, endereco: EnderecoInterface) {
-    const dadosUsuario = await this.buscarDadosUsuario(token);
+    const dadosUsuario =
+      await this.usuarioService.buscarDadosUsuarioByToken(token);
 
     await this.corridasPort.cadastrarCorrida(dadosUsuario, endereco);
   }

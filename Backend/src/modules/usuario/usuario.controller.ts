@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Headers, Post } from '@nestjs/common';
 import { UsuarioService } from './usuario.service.js';
 import { CadastroUsuario } from '@usuario/dto/cadastro-usuario.dto.js';
 import {
@@ -17,6 +17,14 @@ export class UsuarioController {
     @Body() login: LoginUsuario,
   ): Promise<RetornoLoginInterface> {
     return await this.usuarioService.login(login);
+  }
+
+  @Public()
+  @Get('login')
+  async atualizacaoToken(
+    @Headers('authorization') authorization: string,
+  ): Promise<RetornoLoginInterface> {
+    return await this.usuarioService.atualizacaoToken(authorization);
   }
 
   @Public()

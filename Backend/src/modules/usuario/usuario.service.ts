@@ -15,6 +15,12 @@ export class UsuarioService {
     return await this.usuarioPort.login(login);
   }
 
+  async atualizacaoToken(
+    authorization: string,
+  ): Promise<RetornoLoginInterface> {
+    return await this.usuarioPort.atualizacaoToken(authorization);
+  }
+
   async cadastrarUsuario(
     cadastrarUsuario: CadastroUsuario,
   ): Promise<RetornoLoginInterface> {
@@ -27,5 +33,9 @@ export class UsuarioService {
 
   async buscarListaUsuarios(ids: string[]): Promise<DadosUsuario[]> {
     return await this.usuarioPort.buscarListaUsuarios(ids);
+  }
+
+  async buscarDadosUsuarioByToken(token: string): Promise<DadosUsuario> {
+    return await this.usuarioPort.buscarDadosUsuarioByToken(token);
   }
 }

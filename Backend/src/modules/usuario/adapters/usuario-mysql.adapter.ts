@@ -10,6 +10,7 @@ import { UsuarioModel } from '@usuario/entities/usuario.model.js';
 import { AuthService } from '@modules/auth/auth.service.js';
 import { DadosUsuario } from '@usuario/dto/dados-usuario.dto.js';
 import { tratamentoDataValue } from '@shared/domains/tratamentoDataValue.js';
+import { validarTipoUsuario } from '@usuario/domain/validarTipoUsuario.js';
 import { Op } from 'sequelize';
 
 @Injectable()
@@ -19,6 +20,22 @@ export class UsuarioMysqlAdapter implements UsuarioPort {
     private readonly userModel: typeof UsuarioModel,
     private readonly authService: AuthService,
   ) {}
+
+  async buscarDadosUsuarioByToken(token: string): Promise<DadosUsuario> {
+    try {
+      const dadosToken = this.authService.captarDadosToken(token);
+
+      const dadosUsuario = await this.dadosUsuario(dadosToken.email);
+
+      validarTipoUsuario(dadosUsuario);
+
+      return dadosUsuario;
+    } catch (_erro) {
+      console.error(_erro);
+
+      throw new Error('Falha ao tentar captar os dados do usuário');
+    }
+  }
 
   async cadastrarUsuario(
     cadastroUsuario: CadastroUsuario,
@@ -83,6 +100,20 @@ export class UsuarioMysqlAdapter implements UsuarioPort {
       .catch((error_) => {
         throw new Error(error_);
       });
+  }
+
+  async atualizacaoToken(tokenAntigo: string): Promise<RetornoLoginInterface> {
+    console.log('Realizando Login');
+
+    const dadosUsuario = await this.buscarDadosUsuarioByToken(tokenAntigo);
+
+    const token = await this.authService.gerarToken(dadosUsuario.email);
+
+    return {
+      token,
+      nome: dadosUsuario.nome,
+      tipo: dadosUsuario.tipo,
+    };
   }
 
   async dadosUsuario(email: string): Promise<DadosUsuario> {
