@@ -1,5 +1,6 @@
 import type { UsuarioInterface } from "@main/domain/Usuario";
 import { createContext, useMemo, useState, type ReactNode } from "react";
+import { ManipularLocalStorage } from "@shared/domains/manipularLocalStorage";
 
 export interface MainContextInterface {
   user: UsuarioInterface | undefined;
@@ -17,6 +18,10 @@ export function MainContextProvider({
   const [user, setUser] = useState<UsuarioInterface | undefined>();
 
   function salvarUsuario(user: UsuarioInterface): void {
+    const manipularLocalStorage = new ManipularLocalStorage();
+
+    manipularLocalStorage.salvarDadosUsuario(user);
+
     setUser(user);
   }
 

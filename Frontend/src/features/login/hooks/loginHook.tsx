@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { mainHook } from "@main/hooks/mainHook";
 import { LoginUseCase } from "@login/useCases/LoginUsecase";
 import { ConectorAxios } from "@login/adapters/ConectorAxios";
@@ -7,6 +7,7 @@ import { redirecionamentoPorTipoUsuario } from "@shared/domains/redirecionamento
 import { useNavigate } from "react-router-dom";
 import { rotas } from "@main/router/AppRouter";
 import type { TipoUsuarioInterface } from "@shared/domains/TipoUsuario.interface";
+import { ManipularLocalStorage } from "@shared/domains/manipularLocalStorage";
 
 export interface LoginHook {
   dadosLogin: {
@@ -45,6 +46,26 @@ export default function loginHook(): LoginHook {
   const navigation = useNavigate();
 
   const globalContext = mainHook().mainContext;
+
+  useEffect(() => {
+    if (!token) {
+      const manipularLocalStorage = new ManipularLocalStorage();
+
+      const dadosLocalStorage = manipularLocalStorage.captarDadosUsuario();
+
+      if (dadosLocalStorage) {
+        setToken(dadosLocalStorage.token);
+
+        globalContext.salvarUsuario({
+          nome: dadosLocalStorage.nome,
+          tipo: dadosLocalStorage.tipo,
+          token: dadosLocalStorage.token,
+        });
+
+        // void redirecionamentoPorTipoUsuario(dadosLocalStorage.tipo, navigation);
+      }
+    }
+  }, [token]);
 
   function gravarEmail(email: string) {
     setEmail(email);

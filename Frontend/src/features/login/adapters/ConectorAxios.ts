@@ -8,8 +8,26 @@ export class ConectorAxios implements ConectorLogin {
 
   async realizarLogin(email: string, senha: string): Promise<UsuarioInterface> {
     try {
-      const login = (
+      let login = (
         await this.axioApi.requisicao().post("/usuario/login", { email, senha })
+      ).data as UsuarioInterface;
+
+      return login;
+    } catch (error) {
+      this.axioApi.tratamentoErro(error);
+
+      throw new Error("Falha ao realizar o login!");
+    }
+  }
+
+  async atualizarToken(token: string): Promise<UsuarioInterface> {
+    try {
+      let login = (
+        await this.axioApi.requisicao().get("/usuario/login", {
+          headers: {
+            Authorization: "Bearer " + token,
+          },
+        })
       ).data as UsuarioInterface;
 
       return login;
@@ -26,7 +44,7 @@ export class ConectorAxios implements ConectorLogin {
     try {
       const { nome, email, senha, tipo } = usuario;
 
-      const cadastro = (
+      let cadastro = (
         await this.axioApi.requisicao().post("/usuario/cadastro", {
           nome,
           email,
