@@ -3,7 +3,7 @@ import { mainHook } from "@main/hooks/mainHook";
 import { LoginUseCase } from "@login/useCases/LoginUsecase";
 import { ConectorAxios } from "@login/adapters/ConectorAxios";
 import { ValidarTipoUsuario } from "@shared/domains/validarTipoUsuario";
-import { redirecionamentoPorTipoUsuario } from "@shared/domains/redirecionamentoPorTipoUsuario";
+import { RedirecionamentoPorTipoUsuario } from "@shared/domains/RedirecionamentoPorTipoUsuario";
 import { useNavigate } from "react-router-dom";
 import { rotas } from "@main/router/AppRouter";
 import type { TipoUsuarioInterface } from "@shared/domains/TipoUsuario.interface";
@@ -42,30 +42,46 @@ export default function loginHook(): LoginHook {
   const [nome, setNome] = useState<string>("");
   const [tipo, setTipo] = useState<TipoUsuarioInterface | undefined>();
   const [token, setToken] = useState<string>("");
+  // const [callBack, setCallback] = useState<() => void>();
 
   const navigation = useNavigate();
 
   const globalContext = mainHook().mainContext;
 
-  useEffect(() => {
-    if (!token) {
-      const manipularLocalStorage = new ManipularLocalStorage();
+  // useEffect(() => {
+  //   if (!token) {
+  //     const manipularLocalStorage = new ManipularLocalStorage();
 
-      const dadosLocalStorage = manipularLocalStorage.captarDadosUsuario();
+  //     const dadosLocalStorage = manipularLocalStorage.captarDadosUsuario();
 
-      if (dadosLocalStorage) {
-        setToken(dadosLocalStorage.token);
+  //     if (dadosLocalStorage) {
+  //       setToken(dadosLocalStorage.token);
 
-        globalContext.salvarUsuario({
-          nome: dadosLocalStorage.nome,
-          tipo: dadosLocalStorage.tipo,
-          token: dadosLocalStorage.token,
-        });
+  //       globalContext.salvarUsuario({
+  //         nome: dadosLocalStorage.nome,
+  //         tipo: dadosLocalStorage.tipo,
+  //         token: dadosLocalStorage.token,
+  //       });
 
-        // void redirecionamentoPorTipoUsuario(dadosLocalStorage.tipo, navigation);
-      }
-    }
-  }, [token]);
+  //       setCallback(
+  //         void redirecionamentoPorTipoUsuario(
+  //           dadosLocalStorage.tipo,
+  //           navigation,
+  //         ),
+  //       );
+  //     }
+  //   }
+  // }, [token]);
+
+  // useEffect(() => {
+  //   if (callBack) {
+  //     const callBackInterno = callBack;
+
+  //     setCallback(undefined);
+
+  //     callBackInterno();
+  //   }
+  // }, [callBack]);
 
   function gravarEmail(email: string) {
     setEmail(email);
@@ -114,7 +130,11 @@ export default function loginHook(): LoginHook {
         token: usuario.token,
       });
 
-      await redirecionamentoPorTipoUsuario(tipoValidado, navigation);
+      const redirecionamentoPorTipoUsuario = new RedirecionamentoPorTipoUsuario(
+        tipoValidado,
+      );
+
+      await redirecionamentoPorTipoUsuario.redirecionamentoNavigate(navigation);
     } catch (error) {
       const erroTratado = error as Error;
 
@@ -150,7 +170,11 @@ export default function loginHook(): LoginHook {
         token: usuario.token,
       });
 
-      await redirecionamentoPorTipoUsuario(tipo, navigation);
+      const redirecionamentoPorTipoUsuario = new RedirecionamentoPorTipoUsuario(
+        tipo,
+      );
+
+      await redirecionamentoPorTipoUsuario.redirecionamentoNavigate(navigation);
     } catch (error) {
       const erroTratado = error as Error;
 

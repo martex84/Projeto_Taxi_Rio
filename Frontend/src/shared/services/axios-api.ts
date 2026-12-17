@@ -2,6 +2,7 @@ import {
   type DadosErroInterface,
   Erros,
 } from "@shared/domains/Erros.interface";
+import { ManipularLocalStorage } from "@shared/domains/manipularLocalStorage";
 import axios, { AxiosError, type AxiosInstance } from "axios";
 export class AxiosApi {
   requisicao(): AxiosInstance {
@@ -14,7 +15,7 @@ export class AxiosApi {
     });
   }
 
-  tratamentoErro(erro: any): Error | void {
+  tratamentoErro(erro: any, mensagemAdicional?: string): Error | void {
     let erroTratado: DadosErroInterface | undefined;
 
     if (erro instanceof Erros) {
@@ -45,7 +46,17 @@ export class AxiosApi {
     if (erroTratado.status === "401") {
       const linkBase = window.location.origin;
 
+      const manipularLocalStorage = new ManipularLocalStorage();
+
+      manipularLocalStorage.apagarDadosUsuario();
+
       window.location.replace(linkBase);
-    } else return new Error(erroTratado.message, { cause: erroTratado.code });
+    } else {
+      const mensagem =
+        (mensagemAdicional ? mensagemAdicional + "\n" : "") +
+        erroTratado.message;
+
+      return new Error(mensagem, { cause: erroTratado.code });
+    }
   }
 }
