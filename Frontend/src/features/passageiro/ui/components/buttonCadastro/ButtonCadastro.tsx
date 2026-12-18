@@ -17,7 +17,10 @@ export function ButtonCadastro(props: Readonly<PropsInterface>) {
               destino: props.context.contextPassageiro.endereco.destino.valor,
               inicio: props.context.contextPassageiro.endereco.atual.valor,
             },
-            () => props.hookModal.context?.modal.salvarVisualizacao("ESCONDER"),
+            () => {
+              props.hookModal.context?.modal.salvarVisualizacao("ESCONDER");
+              props.context.contextPassageiro.endereco.limparCamposEndereco();
+            },
           );
         }}
       >

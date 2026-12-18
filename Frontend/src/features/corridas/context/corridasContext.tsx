@@ -63,7 +63,7 @@ export function Provide({ children }: Readonly<{ children: ReactNode }>) {
   }
 
   async function cadastrarCorrida(
-    cadastroCorrida: CadastroCorridaInterface,
+    dadosCadastroCorrida: CadastroCorridaInterface,
     callback: () => void,
   ): Promise<void> {
     try {
@@ -72,8 +72,8 @@ export function Provide({ children }: Readonly<{ children: ReactNode }>) {
       );
 
       await passageiroUseCase.cadastrarCorrida({
-        destino: cadastroCorrida.inicio,
-        inicio: cadastroCorrida.destino,
+        destino: dadosCadastroCorrida.destino,
+        inicio: dadosCadastroCorrida.inicio,
       });
     } catch (error) {
       const erroTratado = error as Error;

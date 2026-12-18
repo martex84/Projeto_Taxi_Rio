@@ -1,11 +1,5 @@
 import type { DadosCorridaInterface } from "@corridas/domain/dadosCorrida.interface";
-import {
-  createContext,
-  useContext,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useMemo, useState, type ReactNode } from "react";
 
 export interface PassageiroContextInterface {
   endereco: {
@@ -17,11 +11,8 @@ export interface PassageiroContextInterface {
       valor: string;
       cadastrar: (valor: string) => void;
     };
+    limparCamposEndereco: () => void;
   };
-  // corridas: {
-  //   cadastrarCorrida: (callBack: () => any) => Promise<void>;
-  //   valores: DadosCorridaInterface[];
-  // };
 }
 
 export const Context = createContext<PassageiroContextInterface>(
@@ -41,27 +32,13 @@ export function Provide({ children }: Readonly<{ children: ReactNode }>) {
     setEnderecoDestino(valor);
   }
 
-  async function cadastrarCorrida(callback: () => void): Promise<void> {
-    if (!enderecoAtual)
-      throw new Error("Não foi cadastrado o endereço inicial!");
-    if (!enderecoDestino)
-      throw new Error("Não foi cadastrado o endereço final!");
-
-    //TODO: INCLUIR FUNÇÃO DE CADASTRO DE CORRIDA
-
-    console.log("Cadastro feito com sucesso!");
-
+  function limparCamposEndereco(): void {
     setEnderecoAtual("");
     setEnderecoDestino("");
-    callback();
   }
 
   const memo: PassageiroContextInterface = useMemo(
     () => ({
-      // corridas: {
-      //   valores: corridas,
-      //   cadastrarCorrida,
-      // },
       endereco: {
         atual: {
           cadastrar: cadastrarEnderecoAtual,
@@ -71,9 +48,10 @@ export function Provide({ children }: Readonly<{ children: ReactNode }>) {
           cadastrar: cadastrarEnderecoDestino,
           valor: enderecoDestino,
         },
+        limparCamposEndereco,
       },
     }),
-    [],
+    [enderecoAtual, enderecoDestino],
   );
 
   return <Context.Provider value={memo}>{children}</Context.Provider>;

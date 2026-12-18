@@ -48,7 +48,7 @@ export class AxiosApi {
 
       const manipularLocalStorage = new ManipularLocalStorage();
 
-      manipularLocalStorage.apagarDadosUsuario();
+      // manipularLocalStorage.apagarDadosUsuario();
 
       window.location.replace(linkBase);
     } else {
