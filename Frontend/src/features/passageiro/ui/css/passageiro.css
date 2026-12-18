@@ -1,5 +1,5 @@
 .iconInclude {
-  width: 60px;
+  width: 50px;
 }
 
 .container-button-cadastro {
@@ -28,5 +28,20 @@
   .secundary {
     background-color: #0f1b33;
     color: white;
+  }
+}
+
+.containerLinhaSeparacao {
+  width: 100%;
+  height: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+
+  .linhaSeparacao {
+    width: 100%;
+    height: 100%;
+    border-top: 1px solid black;
   }
 }

@@ -1,11 +1,7 @@
-import { ConectorAxios } from "@corridas/adapters/ConectorAxios";
 import type { DadosCorridaInterface } from "@corridas/domain/dadosCorrida.interface";
-import { MainContext } from "@main/contexts/main/MainContext";
-import { PassageiroUseCase } from "@passageiro/useCases/passageiroUseCase";
 import {
   createContext,
   useContext,
-  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -22,10 +18,10 @@ export interface PassageiroContextInterface {
       cadastrar: (valor: string) => void;
     };
   };
-  corridas: {
-    cadastrarCorrida: (callBack: () => any) => Promise<void>;
-    valores: DadosCorridaInterface[];
-  };
+  // corridas: {
+  //   cadastrarCorrida: (callBack: () => any) => Promise<void>;
+  //   valores: DadosCorridaInterface[];
+  // };
 }
 
 export const Context = createContext<PassageiroContextInterface>(
@@ -35,13 +31,8 @@ export const Context = createContext<PassageiroContextInterface>(
 export function Provide({ children }: Readonly<{ children: ReactNode }>) {
   const [enderecoAtual, setEnderecoAtual] = useState<string>("");
   const [enderecoDestino, setEnderecoDestino] = useState<string>("");
-  const [corridas, setCorridas] = useState<DadosCorridaInterface[]>([]);
 
-  const contexto = useContext(MainContext);
-
-  useEffect(() => {
-    console.log("Teste");
-  }, []);
+  // const contextCorrida = useContext()
 
   function cadastrarEnderecoAtual(valor: string): void {
     setEnderecoAtual(valor);
@@ -56,22 +47,7 @@ export function Provide({ children }: Readonly<{ children: ReactNode }>) {
     if (!enderecoDestino)
       throw new Error("Não foi cadastrado o endereço final!");
 
-    try {
-      const passageiroUseCase = new PassageiroUseCase(
-        new ConectorAxios(contexto),
-      );
-
-      await passageiroUseCase.cadastrarCorrida({
-        destino: enderecoDestino,
-        inicio: enderecoAtual,
-      });
-    } catch (error) {
-      const erroTratado = error as Error;
-
-      console.error(JSON.stringify(erroTratado));
-
-      throw new Error(erroTratado.message);
-    }
+    //TODO: INCLUIR FUNÇÃO DE CADASTRO DE CORRIDA
 
     console.log("Cadastro feito com sucesso!");
 
@@ -82,10 +58,10 @@ export function Provide({ children }: Readonly<{ children: ReactNode }>) {
 
   const memo: PassageiroContextInterface = useMemo(
     () => ({
-      corridas: {
-        valores: corridas,
-        cadastrarCorrida,
-      },
+      // corridas: {
+      //   valores: corridas,
+      //   cadastrarCorrida,
+      // },
       endereco: {
         atual: {
           cadastrar: cadastrarEnderecoAtual,
